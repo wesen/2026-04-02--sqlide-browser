@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Browser SQL IDE</title>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div>
+          <h1>Browser SQL IDE</h1>
+          <p class="subtitle">Go/Wasm shell + SQLite Wasm worker</p>
+        </div>
+        <div class="toolbar">
+          <button id="run-current" class="primary">Run current</button>
+          <button id="run-all">Run all</button>
+          <button id="load-sample">Load sample</button>
+          <button id="reset-db">Reset DB</button>
+          <button id="import-db">Import DB</button>
+          <button id="export-db">Export DB</button>
+          <input id="import-file" type="file" accept=".sqlite,.sqlite3,.db,.db3,application/x-sqlite3" hidden />
+        </div>
+      </header>
+
+      <section class="statusbar">
+        <div class="chip"><span>Status</span><strong id="status-text">Booting…</strong></div>
+        <div class="chip"><span>Storage</span><strong id="storage-text">-</strong></div>
+        <div class="chip"><span>Database</span><strong id="db-path">-</strong></div>
+        <div class="chip"><span>SQLite</span><strong id="sqlite-version">-</strong></div>
+        <label class="chip rows-chip" for="max-rows">
+          <span>Max rows</span>
+          <input id="max-rows" type="number" min="10" max="5000" step="10" value="250" />
+        </label>
+      </section>
+
+      <main class="workspace">
+        <aside class="sidebar panel">
+          <div class="panel-heading">
+            <h2>Schema</h2>
+            <button id="refresh-schema" class="ghost">Refresh</button>
+          </div>
+          <div id="schema-root" class="schema-root">
+            <p class="muted">No schema loaded yet.</p>
+          </div>
+        </aside>
+
+        <section class="editor-results">
+          <section class="panel editor-panel">
+            <div class="panel-heading panel-heading-tight">
+              <h2>Editor</h2>
+              <p class="kbd-hint">Ctrl/Cmd + Enter: run current · Shift + Ctrl/Cmd + Enter: run all</p>
+            </div>
+            <textarea id="editor" spellcheck="false" aria-label="SQL editor"></textarea>
+          </section>
+
+          <section class="panel results-panel">
+            <div class="panel-heading">
+              <h2>Results</h2>
+              <button id="clear-results" class="ghost">Clear</button>
+            </div>
+            <div id="results-root" class="results-root">
+              <p class="muted">Run a statement to see output.</p>
+            </div>
+          </section>
+
+          <section class="panel logs-panel">
+            <div class="panel-heading">
+              <h2>Log</h2>
+              <button id="clear-log" class="ghost">Clear</button>
+            </div>
+            <div id="log-root" class="log-root"></div>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
